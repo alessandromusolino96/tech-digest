@@ -6,7 +6,11 @@
   "main": "src/index.ts",
   "scripts": {
     "start": "tsx src/server.ts",
-    "dev": "tsx watch src/server.ts",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:client": "vite",
+    "dev": "echo \"Avvia in 2 terminali: npm run dev:server  e  npm run dev:client\"",
+    "build": "vite build",
+    "preview": "vite preview",
     "cli": "tsx src/index.ts",
     "typecheck": "tsc --noEmit"
   },
@@ -22,6 +26,7 @@
   "devDependencies": {
     "@types/node": "^26.1.1",
     "tsx": "^4.23.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.1.4"
   }
 }
