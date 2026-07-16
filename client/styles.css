@@ -285,3 +285,58 @@ code {
 .feed__error {
   color: #ff7b7b;
 }
+
+/* === Filter === */
+.feed__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.feed__search {
+  flex: 1;
+  min-width: 12rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.feed__search:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.feed__count {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+/* === Light theme (data-theme on <html>) === */
+html[data-theme="light"] {
+  --color-bg: #f4f5f8;
+  --color-surface: #ffffff;
+  --color-border: #d8dbe5;
+  --color-text: #1a1d27;
+  --color-text-muted: #5c6378;
+  --color-accent: #3d5fd9;
+  --color-accent-hover: #2f4bb8;
+}

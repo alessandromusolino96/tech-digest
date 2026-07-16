@@ -1,20 +1,15 @@
 import { useEffect, useState } from "react";
-
-interface Article {
-  title: string;
-  link: string | null;
-  pubDate: string | null;
-}
-
-interface FeedData {
-  feedTitle: string | undefined;
-  articles: Article[];
-}
+import { useTheme } from "./context/ThemeContext";
+import { FeedList } from "./components/FeedList";
+import type { FeedData } from "./types";
 
 export default function App() {
   const [feed, setFeed] = useState<FeedData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     async function loadFeed() {
@@ -50,6 +45,9 @@ export default function App() {
               API
             </a>
           </nav>
+          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Cambia tema">
+            {theme === "dark" ? "Light" : "Dark"}
+          </button>
         </div>
       </header>
 
@@ -58,9 +56,6 @@ export default function App() {
           <div className="container">
             <p className="hero__eyebrow">Frontend trends, ogni giorno</p>
             <h1>Trend Feed</h1>
-            <p className="hero__subtitle">
-              Dashboard React che legge gli articoli da <code>/api/feed</code>.
-            </p>
           </div>
         </section>
 
@@ -70,25 +65,15 @@ export default function App() {
 
             {loading && <p className="feed__status">Caricamento feed…</p>}
             {error && <p className="feed__error">Errore: {error}</p>}
+
             {!loading && !error && feed && (
-              <ul className="feed__list">
-                {feed.articles.map((article) => (
-                  <li key={article.link ?? article.title} className="feed__item">
-                    {article.link ? (
-                      <a href={article.link} target="_blank" rel="noopener noreferrer">
-                        {article.title}
-                      </a>
-                    ) : (
-                      <span>{article.title}</span>
-                    )}
-                    {article.pubDate && (
-                      <time className="feed__date" dateTime={article.pubDate}>
-                        {article.pubDate}
-                      </time>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <>
+                <div className="feed__toolbar">
+                  <input className="feed__search" type="search" placeholder="Filtra per titolo…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Filtra articoli" />
+                  <span className="feed__count">{feed.articles.length} totali</span>
+                </div>
+                <FeedList articles={feed.articles} query={query} />
+              </>
             )}
           </div>
         </section>
