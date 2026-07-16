@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { StaticFile } from "./types.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
-const PUBLIC_DIR = join(__dirname, "..", "public");
+const DIST_DIR = join(__dirname, "..", "dist");
 
 const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -20,9 +20,9 @@ export async function serveStatic(url: string | undefined): Promise<StaticFile |
   if (!url) return null;
 
   const safePath = url === "/" ? "/index.html" : url;
-  const filePath = join(PUBLIC_DIR, safePath);
+  const filePath = join(DIST_DIR, safePath);
 
-  if (!filePath.startsWith(PUBLIC_DIR)) {
+  if (!filePath.startsWith(DIST_DIR)) {
     return null;
   }
 

@@ -8,6 +8,7 @@ Digest giornaliero sulle tendenze frontend (JavaScript, Node.js, React, PWA, AI-
 - **HTTP server** nativo (`node:http`) — API JSON
 - **rss-parser** — feed JavaScript Weekly
 - **Vite** — frontend con HMR e proxy verso l’API
+- **Vitest** — unit test sulla logica RSS
 - HTML semantico + CSS moderno (Grid, Flexbox, custom properties)
 
 ## Requisiti
@@ -41,15 +42,17 @@ npm run dev:client
 
 ## Script
 
-| Comando              | Descrizione                                      |
-| -------------------- | ------------------------------------------------ |
-| `npm run dev:server` | Server Node con watch                            |
-| `npm run dev:client` | Vite (HMR)                                       |
-| `npm start`          | Server di produzione (API + static da `public/`) |
-| `npm run cli`        | CLI: stampa i titoli del feed in terminale       |
-| `npm run build`      | Build frontend → `dist/`                         |
-| `npm run preview`    | Anteprima della build Vite                       |
-| `npm run typecheck`  | TypeScript senza emit                            |
+| Comando              | Descrizione                                    |
+| -------------------- | ---------------------------------------------- |
+| `npm run dev:server` | Server Node con watch                          |
+| `npm run dev:client` | Vite (HMR)                                     |
+| `npm start`          | API + static da `dist/` (dopo `npm run build`) |
+| `npm run cli`        | CLI: stampa i titoli del feed in terminale     |
+| `npm run build`      | Build frontend → `dist/`                       |
+| `npm run preview`    | Anteprima della build Vite                     |
+| `npm run typecheck`  | TypeScript senza emit                          |
+| `npm test`           | Esegue i test Vitest una volta                 |
+| `npm run test:watch` | Vitest in watch mode                           |
 
 ## Struttura
 
@@ -58,14 +61,16 @@ tech-digest/
 ├── client/           # Frontend (Vite)
 │   ├── index.html
 │   └── styles.css
-├── public/           # Static serviti dal server Node
+├── dist/             # Build Vite (generata, non editare a mano)
 ├── src/
+│   ├── __tests__/    # Unit test (Vitest)
 │   ├── feed.ts       # Fetch e format RSS
 │   ├── server.ts     # HTTP server + routes
 │   ├── static.ts     # Serve file statici
 │   ├── index.ts      # Entrypoint CLI
 │   └── types.ts      # Interfacce TypeScript
 ├── vite.config.ts    # root: client, proxy /api → :3000
+├── vitest.config.ts  # include: src/**/*.test.ts
 └── package.json
 ```
 
