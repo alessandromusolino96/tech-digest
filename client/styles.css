@@ -141,7 +141,8 @@ code {
   font-size: 0.9rem;
 }
 
-.site-header nav a:hover {
+.site-header nav a:hover,
+.site-header nav a.active {
   color: var(--color-text);
 }
 
@@ -282,8 +283,23 @@ code {
   font-size: 0.875rem;
 }
 
-.feed__error {
-  color: #ff7b7b;
+.preferences {
+  padding-block: var(--space-xl);
+}
+
+.preferences__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  max-width: 28rem;
+}
+
+.preferences__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
 }
 
 /* === Filter === */
