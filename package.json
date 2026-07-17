@@ -23,6 +23,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@tanstack/react-query": "^5.101.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "rss-parser": "^3.13.0"

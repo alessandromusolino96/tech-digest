@@ -1,36 +1,24 @@
-import { useEffect, useState } from "react";
-import { useTheme } from "./context/ThemeContext";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchFeed } from "./services/feed";
 import { FeedList } from "./components/FeedList";
-import type { FeedData } from "./types";
+import { useTheme } from "./context/ThemeContext";
 
 export default function App() {
-  const [feed, setFeed] = useState<FeedData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-
   const { theme, toggleTheme } = useTheme();
 
-  useEffect(() => {
-    async function loadFeed() {
-      try {
-        const response = await fetch("/api/feed");
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data: FeedData = await response.json();
-        setFeed(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Errore sconosciuto");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadFeed();
-  }, []);
+  const {
+    data: feed,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    refetch,
+  } = useQuery({
+    queryKey: ["feed"],
+    queryFn: fetchFeed,
+  });
 
   return (
     <>
@@ -63,14 +51,17 @@ export default function App() {
           <div className="container">
             <h2>{feed?.feedTitle ?? "Ultimi articoli"}</h2>
 
-            {loading && <p className="feed__status">Caricamento feed…</p>}
-            {error && <p className="feed__error">Errore: {error}</p>}
+            {isPending && <p className="feed__status">Caricamento feed…</p>}
+            {isError && <p className="feed__error">Errore: {error instanceof Error ? error.message : "sconosciuto"}</p>}
 
-            {!loading && !error && feed && (
+            {feed && (
               <>
                 <div className="feed__toolbar">
                   <input className="feed__search" type="search" placeholder="Filtra per titolo…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Filtra articoli" />
                   <span className="feed__count">{feed.articles.length} totali</span>
+                  <button type="button" className="feed__refresh" onClick={() => refetch()} disabled={isFetching}>
+                    {isFetching ? "Aggiorno…" : "Ricarica"}
+                  </button>
                 </div>
                 <FeedList articles={feed.articles} query={query} />
               </>
