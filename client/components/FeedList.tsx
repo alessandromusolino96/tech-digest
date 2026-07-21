@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { Article } from "../types";
 
 interface FeedListProps {
@@ -5,7 +6,7 @@ interface FeedListProps {
   query: string;
 }
 
-export function FeedList({ articles, query }: FeedListProps) {
+export const FeedList = memo(function FeedList({ articles, query }: FeedListProps) {
   const normalized = query.trim().toLowerCase();
 
   const filtered = normalized ? articles.filter((article) => article.title.toLowerCase().includes(normalized)) : articles;
@@ -34,4 +35,4 @@ export function FeedList({ articles, query }: FeedListProps) {
       ))}
     </ul>
   );
-}
+});
