@@ -17,4 +17,11 @@ export interface StaticFile {
 export interface ApiError {
   error: string;
   path?: string;
+  details?: unknown;
+}
+
+export interface SubscribeSuccess {
+  ok: true;
+  email: string;
+  created: boolean;
 }

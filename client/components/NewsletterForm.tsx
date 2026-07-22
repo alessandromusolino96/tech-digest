@@ -2,9 +2,11 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { newsletterSchema, type NewsletterFormValues } from "../schemas/newsletter";
+import { subscribeNewsletter } from "../services/subscribe";
 
 export function NewsletterForm() {
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -20,10 +22,16 @@ export function NewsletterForm() {
     },
   });
 
-  function onSubmit(data: NewsletterFormValues) {
-    // Per ora niente backend: simuliamo il successo
-    setSubmittedEmail(data.email);
-    reset();
+  async function onSubmit(data: NewsletterFormValues) {
+    setSubmitError(null);
+
+    try {
+      const result = await subscribeNewsletter(data);
+      setSubmittedEmail(result.email);
+      reset();
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Errore di iscrizione");
+    }
   }
 
   return (
@@ -68,13 +76,17 @@ export function NewsletterForm() {
         Iscriviti
       </button>
 
-      {submittedEmail && (
-        <p className="form__success" role="status">
-          Iscrizione registrata per <strong>{submittedEmail}</strong> (demo).
+      {submitError && (
+        <p className="form__error" role="alert">
+          {submitError}
         </p>
       )}
 
-      <p className="form__hint">Validazione client-side con Zod + React Hook Form.</p>
+      {submittedEmail && (
+        <p className="form__success" role="status">
+          Iscrizione registrata per <strong>{submittedEmail}</strong>.
+        </p>
+      )}
     </form>
   );
 }
