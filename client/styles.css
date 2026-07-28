@@ -440,6 +440,36 @@ code {
   cursor: not-allowed;
 }
 
+.feed__error {
+  color: #ff7b7b;
+}
+
+.error-panel {
+  margin-block: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid #ff7b7b55;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, #ff7b7b 12%, var(--color-surface));
+}
+
+.error-panel__title {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-xs);
+}
+
+.error-panel__message {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
+  word-break: break-word;
+}
+
+.error-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
 /* === Light theme (data-theme on <html>) === */
 html[data-theme="light"] {
   --color-bg: #f4f5f8;
